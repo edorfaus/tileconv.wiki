@@ -37,3 +37,24 @@ This library does not currently aim at supporting them (as it is focused on pale
   Not directly supported, but if your input image uses the correct palette, then the same codec as for mode 7 can be used.
 * 8bpp Direct Color: incomplete planar mixed: the tile graphics do not encode all of the color information.  
   Not fully supported, but if you can handle the extra color bits (in the tilemap) yourself, and can have the input image only contain the color bits that go into the tile graphics area, using the correct palette, then the same codec as for 8bpp can be used.
+
+## Game Boy
+
+Based on [this documentation](https://gbdev.io/pandocs/Tile_Data.html).
+
+Tiles are 2bpp planar-per-row: each row is one byte of the low bits, then one byte of the high bits, then repeat for the next row.
+
+Implemented by:
+* [`tileconv.RowPlanar`][RP]`{BitDepth: tileconv.BD2}`
+* [`tileconv.TileRowPairPlanar`][TRPP]`{BitDepth: tileconv.BD2}`
+
+## GBA
+
+Based on [this documentation](https://problemkaputt.de/gbatek.htm#lcdvramcharacterdata).
+
+There are two different tile formats:
+
+* The 8bpp format is a basic packed-pixel format, one byte per pixel.  
+  Implemented by: [`tileconv.Packed`][P]`{BitDepth: tileconv.BD8}`
+* The 4bpp format is also a packed-pixel format, but with the nibbles swapped - for each pair of pixels, the leftmost one is placed in the low nibble of the byte.
+  This has not been implemented yet.
