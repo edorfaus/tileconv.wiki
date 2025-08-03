@@ -25,8 +25,10 @@ There are several different tile formats:
 
 * 4bpp: planar mixed: same as 2 consecutive 2bpp tiles, which means that each VRAM word contains 2 planes of one row, but the words for one row are separated.  
   Implemented by: [`tileconv.TileRowPairPlanar`][TRPP]`{BitDepth: tileconv.BD4}`
+
 * 8bpp: planar mixed: same as 4 consecutive 2bpp tiles (or 2 consecutive 4bpp tiles).  
   Implemented by: [`tileconv.TileRowPairPlanar`][TRPP]`{BitDepth: tileconv.BD8}`
+
 * mode 7: packed-pixel: 8-bit palette indices, stored in the high byte of each VRAM word. Since the hardware supports writing to only the high bytes, interleaving with zeroes is not necessary.  
   Implemented by: [`tileconv.Packed`][P]`{BitDepth: tileconv.BD8}`
 
@@ -35,6 +37,7 @@ This library does not currently aim at supporting them (as it is focused on pale
 
 * mode 7 Direct Color: packed-pixel: 8-bit color, BBGGGRRR format.  
   Not directly supported, but if your input image uses the correct palette, then the same codec as for mode 7 can be used.
+
 * 8bpp Direct Color: incomplete planar mixed: the tile graphics do not encode all of the color information.  
   Not fully supported, but if you can handle the extra color bits (in the tilemap) yourself, and can have the input image only contain the color bits that go into the tile graphics area, using the correct palette, then the same codec as for 8bpp can be used.
 
@@ -56,5 +59,6 @@ There are two different tile formats:
 
 * The 8bpp format is a basic packed-pixel format, one byte per pixel.  
   Implemented by: [`tileconv.Packed`][P]`{BitDepth: tileconv.BD8}`
-* The 4bpp format is also a packed-pixel format, but with the nibbles swapped - for each pair of pixels, the leftmost one is placed in the low nibble of the byte.
+
+* The 4bpp format is also a packed-pixel format, but with the nibbles swapped - for each pair of pixels, the leftmost one is placed in the low nibble of the byte.  
   This has not been implemented yet.
